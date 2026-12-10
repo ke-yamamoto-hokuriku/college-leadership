@@ -399,11 +399,12 @@ function hbar(box,rows,hi){
   b.addEventListener('pointermove',ev=>tp.show(ev,[r[0],fmt(r[1])+'名（'+pc(r[1],tot)+'）']));b.addEventListener('pointerleave',()=>tp.hide());
   const v=el('text',{x:L+w+6,y:y+rh/2,dy:'0.35em',class:'v'},svg);v.textContent=fmt(r[1])});
 }
+const box0=()=>document.getElementById('pt-stack');
 function vstack(box,rows,keys,cols,share,hh){
  box.replaceChildren();const W=box.clientWidth||320,H=hh||284,m={l:38,r:6,t:18,b:56};const svg=el('svg',{role:'img','aria-label':'回ごとの積み上げ棒グラフ',viewBox:`0 0 ${W} ${H}`,height:H},box);
  const n=rows.length,step=(W-m.l-m.r)/n,bw=step*.68;const tot=rows.map(r=>r.v.reduce((a,b)=>a+b,0));
- const ymax=share?1:nice(Math.max(...tot)*1.05);const y=v=>H-m.b-(H-m.t-m.b)*v/ymax;
- const g=el('g',{class:'pt-grid'},svg);const ticks=share?[0,.25,.5,.75,1]:[0,1,2,3,4,5].map(i=>ymax*i/5);
+ const mx=Math.max(...tot)*1.05;let st=1;for(const c of [1,2,5,10,20,25,50,100,200,500])if(mx/c<=8){st=c;break}const ymax=share?1:Math.ceil(mx/st)*st;const y=v=>H-m.b-(H-m.t-m.b)*v/ymax;
+ const g=el('g',{class:'pt-grid'},svg);const ticks=share?[0,.25,.5,.75,1]:Array.from({length:Math.round(ymax/st)+1},(_,i)=>i*st);
  ticks.forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t)},g);const tx=el('text',{x:m.l-6,y:y(t),dy:'0.35em','text-anchor':'end'},svg);tx.textContent=share?Math.round(t*100)+'%':fmt(Math.round(t))});
  const tp=tip(box);const lab=[];
  rows.forEach((r,i)=>{const x=m.l+step*i+(step-bw)/2;let acc=0;
@@ -419,7 +420,7 @@ function vstack(box,rows,keys,cols,share,hh){
 }
 let mode='count';
 function draw(){
- vstack(document.getElementById('pt-stack'),D.stack,D.groups,COLORS,mode==='share',400);
+ vstack(document.getElementById('pt-stack'),D.stack,D.groups,COLORS,mode==='share',Math.min(480,Math.max(340,Math.round(box0().clientWidth*0.42))));
  hbar(document.getElementById('pt-roles'),D.roles);
  vstack(document.getElementById('pt-newret'),D.newret,['リピーター','初参加'],['var(--g1)','var(--g7)'],false);
  hbar(document.getElementById('pt-freq'),D.freq);
