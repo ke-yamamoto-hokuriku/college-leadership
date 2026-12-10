@@ -344,16 +344,15 @@ table.pt-t th{width:auto}
 </section>
 
 <section><div class="eyebrow">BY FORUM</div><h2>回ごとの参加者の役職構成</h2>
-<p class="pt-note">申込時の役職による9区分です。「大学以外」は高校・企業・団体・報道機関・個人の方です。第1回は役職の記録がないため、大学の方は「役職不明」としています。第5回の2日目に開いたミドルリーダー研修は別に示しました。</p>
+<p class="pt-note">申込時の役職による9区分です。「大学以外」は高校・企業・団体・報道機関・個人の方です。第1回は役職の記録がないため、大学の方は「役職不明」としています。このグラフにだけ、第5回の2日目に開いたミドルリーダー研修の棒を加えています。</p>
 <div class="pt-seg" role="group" aria-label="表示の切り替え"><button type="button" data-mode="count" aria-pressed="true">人数</button><button type="button" data-mode="share" aria-pressed="false">構成比</button></div>
 <div class="pt-chart" id="pt-stack"></div></section>
 
 <section><div class="eyebrow">ROLES</div><h2>役職区分別の延べ人数</h2>
-<p class="pt-note">全9回の合計です。学部長・研究科長・学群長を色分けしています。</p>
+<p class="pt-note">全9回の合計です。</p>
 <div class="pt-chart" id="pt-roles"></div></section>
 
 <section><div class="eyebrow">REPEATERS</div><h2>初参加とリピーター</h2>
-<p class="pt-note">それより前の回に参加したことのある方をリピーターとしています。</p>
 <div class="pt-chart" id="pt-newret"></div>
 <h3>参加回数の分布</h3>
 <p class="pt-note">全9回の公開研究会のうち何回参加されたかを、実人数で示しています。</p>
@@ -369,9 +368,9 @@ table.pt-t th{width:auto}
 
 <section><div class="eyebrow">METHODS</div><h2>集計の方法</h2>
 <ul class="pt-methods">
-<li>研究会が保有する第1〜9回の統合参加者データ（v13）の全696件（一般参加・主催・事務局・登壇者）にもとづく集計です。申込記録を基礎としているため、当日の実数とは若干の差がありえます。</li>
-<li>延べ参加者と役職・所属・地域の合計は、第5回の2日間を1回として数えています。回ごとのグラフの「ミドル研修」は、2日目に申し込まれた方と主催・事務局の人数です。</li>
-<li>実人数とリピーターは氏名で照合しています。所属が変わった方も同じ方として数えています。</li>
+<li>研究会の参加者記録（一般参加・主催・事務局・登壇者の延べ696件）にもとづく集計です。申込の記録を基礎としているため、当日の実数とは若干の差がありえます。</li>
+<li>延べ参加者と役職・所属・地域の合計は、第5回の2日間を1回として数えています。回ごとのグラフの「ミドル研修」は2日目の参加者です。</li>
+<li>実人数とリピーターは、所属が変わった方も同じ方として数えています。</li>
 <li>役職区分は申込時の「職位・役職等」の記入によります。兼務の場合は上位の役職（学長、副学長等、学部長等の順）で数えています。</li>
 </ul></section>
 </div>
@@ -421,7 +420,7 @@ function vstack(box,rows,keys,cols,share){
 let mode='count';
 function draw(){
  vstack(document.getElementById('pt-stack'),D.stack,D.groups,COLORS,mode==='share');
- hbar(document.getElementById('pt-roles'),D.roles,r=>r[0]==='学部長・研究科長・学群長');
+ hbar(document.getElementById('pt-roles'),D.roles);
  vstack(document.getElementById('pt-newret'),D.newret,['リピーター','初参加'],['var(--g1)','var(--g7)'],false);
  hbar(document.getElementById('pt-freq'),D.freq);
  hbar(document.getElementById('pt-settei'),D.settei);
